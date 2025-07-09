@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matheasy AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+<header class="container mx-auto px-6 py-4 flex justify-between items-center">
+  <div class="flex items-center">
+    <img src="https://i.postimg.cc/hj2fVKG9/logo-mat.jpg" alt="logo"class="h-24 mr-3">
+    
+  </div>
+  <nav class="hidden md:flex items-center space-x-8">
+    <a class="text-gray-600 hover:text-blue-600" href="index.html">Inicio</a>
+    <a class="text-gray-600 hover:text-blue-600" href="#">Acerca de</a>
+    <a class="text-gray-600 hover:text-blue-600" href="#">Contacto</a>
+    <a class="bg-gradient-to-r from-[#8cd9eb] via-[#339fcd] via-[#0e84cf] to-[#000dbd] text-white px-4 py-2 rounded-md hover:opacity-90" href="login.html">Iniciar sesión</a>
+  </nav>
+  <button class="md:hidden">
+    <span class="material-icons">menu</span>
+  </button>
+</header>
+
+<main>
+  <!-- 🔷 Sección con fondo diagonal (↘️) -->
+  <section class="relative bg-white">
+    <!-- Parte blanca arriba izquierda -->
+    <div class="absolute inset-0 bg-white z-0"
+         style="clip-path: polygon(0 0, 100% 0, 100% 100%);">
+    </div>
+
+    <!-- Parte azul degradada abajo derecha -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#8cd9eb] via-[#339fcd] via-[#0e84cf] to-[#000dbd] z-0"
+         style="clip-path: polygon(0 0, 0 100%, 100% 100%);">
+    </div>
+
+    <!-- Contenido encima del fondo -->
+    <div class="container mx-auto px-6 py-20 md:py-32 flex flex-col md:flex-row items-center relative z-10">
+      <div class="md:w-1/2 mb-10 md:mb-0 mt-32">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4 text-white">
+          Cambiamos el mundo una fórmula a la vez.
+        </h1>
+        <a href="chatbot.html" class="bg-white text-[#0e84cf] font-semibold py-2 px-6 rounded-full hover:opacity-90">
+          ¡Vamos a resolver!
+        </a>
+      </div>
+      <div class="md:w-1/2 flex justify-center">
+        <img alt="Cubo de rubik descompuesto" class="w-64 md:w-80"
+             src="https://i.postimg.cc/QCqV83R9/cubo-gif-unscreen.gif"/>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 py-20">
+    <div class="flex flex-col md:flex-row items-center">
+      <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+        <h2 class="text-3xl font-bold mb-4">La historia de nuestra empresa</h2>
+        <p class="text-gray-600">Matheasy AI nació como una idea universitaria para ayudar a estudiantes de cálculo a superar sus dificultades en esta materia. Es una IA que busca mejorar el rendimiento y prevenir la deserción académica.</p>
+      </div>
+      <div class="md:w-1/2">
+        <img alt="Personas interactuando con una interfaz de usuario" class="rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOSfkK5T8kIVZx8DLSkSroskSwNgsweC4tilFdQ4YQ2EcLEJHkhefwK3Td8elpdSpR57OABcYEchjR3Ik6BdRH5LGcpq7iaImhpGTN-B_8lH5Z8mVaZGsFxNsG2cZOFwjOmbBerVldfFGxEk7YGEKQqEXNtSnVRHA437M42SsmTDs23Xk-y5MmCra0-EBrS09K0PhDSTgec5rAc5BEb5nJTmTI099YaNwkt-HzAebcJxc6NvS0a3Bk8cUEsytAQKn0r_2mVoYPgcRq"/>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gray-50 py-20">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Nuestra plataforma</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-[#0a53c0] text-white p-8 rounded-lg shadow-lg">
+          <div class="flex items-center justify-center mb-4">
+            <span class="material-icons text-4xl">functions</span>
+          </div>
+          <h3 class="font-bold text-xl mb-2 text-center">Calculadora de cálculo avanzado</h3>
+          <p class="text-sm text-center">Resuelve funciones de cálculo como derivadas, integrales, ecuaciones diferenciales, límites y más con una eficiencia y entendimiento.</p>
+        </div>
+        <div class="bg-[#0a53c0] text-white p-8 rounded-lg shadow-lg">
+          <div class="flex items-center justify-center mb-4">
+            <span class="material-icons text-4xl">design_services</span>
+          </div>
+          <h3 class="font-bold text-xl mb-2 text-center">Diseño UI/UX amigable</h3>
+          <p class="text-sm text-center">Interfaz intuitiva y fácil de usar, diseñada para una experiencia de usuario muy fácil y agradable.</p>
+        </div>
+        <div class="bg-[#0a53c0] text-white p-8 rounded-lg shadow-lg">
+          <div class="flex items-center justify-center mb-4">
+            <span class="material-icons text-4xl">analytics</span>
+          </div>
+          <h3 class="font-bold text-xl mb-2 text-center">Gráficos de rendimiento y asistencia</h3>
+          <p class="text-sm text-center">Asistencia instantánea y gráficos detallados de tu progreso con IA para mejorar tu rendimiento y confianza.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-r from-[#8cd9eb] via-[#339fcd] via-[#0e84cf] to-[#000dbd] text-white">
+    <div class="relative">
+      <div class="absolute top-0 left-0 w-full overflow-hidden leading-none">
+        <svg class="relative block w-full h-[60px]" data-name="Layer 1" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+          <path class="fill-current text-gray-50" d="M1200 120L0 16.48 0 0 1200 0 1200 120z"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="container mx-auto px-6 py-20 text-center">
+      <p class="text-2xl md:text-3xl font-light leading-relaxed max-w-4xl mx-auto">
+        Esta aplicación nace para que el cálculo deje de ser una barrera y se convierta en una herramienta de progreso. Apoyamos a cada estudiante a comprender, practicar y superar sus miedos, impulsando su éxito académico.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-white py-12">
+  <div class="container mx-auto px-6 grid md:grid-cols-2 gap-8">
+    <div>
+      <h3 class="text-xl font-bold mb-4">Comunícate con nosotros</h3>
+      <ul class="space-y-2">
+        <li><a class="text-gray-600 hover:text-blue-600" href="#">Twitter</a></li>
+        <li><a class="text-gray-600 hover:text-blue-600" href="#">Facebook</a></li>
+        <li><a class="text-gray-600 hover:text-blue-600" href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-xl font-bold mb-2">Dirección y Correo</h3>
+      <p class="text-gray-600">Calle de la mona #123. León, Guanajuato, México. CP. 37000</p>
+      <a class="text-blue-600 hover:underline" href="mailto:info@matheasy.com.mx">info@matheasy.com.mx</a>
+      <h3 class="text-xl font-bold mt-4 mb-2">Nuestro Teléfono</h3>
+      <p class="text-gray-600">+52 1 234 567 8900</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
