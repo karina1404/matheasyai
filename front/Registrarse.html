@@ -21,8 +21,9 @@
     <div class="max-w-7xl mx-auto px-6 py-8 flex justify-between items-center">
       <!-- Logo -->
       <div class="flex items-center space-x-3">
-        <img src="https://i.postimg.cc/hj2fVKG9/logo-mat.jpg" alt="Matheasy AI" class="w-64 ml-0 " />
-        
+        <a href="index.html">
+          <img src="https://i.postimg.cc/hj2fVKG9/logo-mat.jpg" alt="Matheasy AI" class="w-64 ml-0 " />
+        </a>
       </div>
 
       <!-- Menú desktop -->
@@ -40,23 +41,23 @@
     </div>
   </header>
 
-  <!-- 🔽 CONTENIDO PRINCIPAL DESPUÉS -->
+  <!-- CONTENIDO PRINCIPAL DESPUÉS -->
   <div class="flex bg-white shadow-lg rounded-lg overflow-hidden w-full h-screen mt-20">
     <!-- ... -->
  
 <div class="flex bg-white shadow-lg rounded-lg overflow-hidden w-full h-screen">
 <div class="w-1/2 relative hidden md:block overflow-hidden">
-  <!-- 🔷 Fondo blanco parte superior izquierda -->
+  <!-- Fondo blanco parte superior izquierda -->
   <div class="absolute inset-0 bg-white z-0"
        style="clip-path: polygon(0 0, 100% 0, 100% 100%);">
   </div>
 
-  <!-- 🔵 Fondo azul degradado parte inferior derecha -->
+  <!-- Fondo azul degradado parte inferior derecha -->
   <div class="absolute inset-0 bg-gradient-to-r from-[#8cd9eb] via-[#339fcd] via-[#0e84cf] to-[#000dbd] z-0"
      style="clip-path: polygon(0 20%, 0 100%, 100% 100%, 100% 60%);">
   </div>
 
-  <!-- 🔷 Contenido encima del fondo -->
+  <!-- Contenido encima del fondo -->
   <div class="relative z-10 p-8 flex flex-col justify-start">
     
     <div class="flex justify-center items-center mt-28">
@@ -69,32 +70,97 @@
 <div class="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center">
 <h2 class="text-3xl font-bold text-center text-gray-800  rounded-md py-3 mb-8">¡Bienvenido!</h2>
 <h1 class="text-2xl font-bold text-left text-gray-800  rounded-md py-2 mb-6">Crea tu usuario</h1>
-<form>
-<div class="mb-6">
-<input class="w-full px-4 py-3 border-2 border-black rounded-md focus:outline-none focus:ring-2 focus:ring-black text-gray-900 font-bold"  placeholder="Correo electrónico" type="email"/>
-</div>
-<div class="mb-6">
-<input class="w-full px-4 py-3 border-2 border-black rounded-md focus:outline-none focus:ring-2 focus:ring-black text-gray-900 font-bold"  placeholder="Confirmar correo electrónico" type="email"/>
-</div>
-<div class="mb-6 relative">
-<input class="w-full px-4 py-3 border-2 border-black rounded-md focus:outline-none focus:ring-2 focus:ring-black text-gray-900 font-bold" placeholder="Contraseña" type="password"/>
-<span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-black cursor-pointer">
-                        visibility
-                    </span>
-</div>
-<div class="mb-6 relative">
-<input class="w-full px-4 py-3 border-2 border-black rounded-md focus:outline-none focus:ring-2 focus:ring-black text-gray-900 font-bold" placeholder="Confirmar contraseña" type="password"/>
-<span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-black cursor-pointer">
-                        visibility
-                    </span>
-</div>
-<button class="w-full bg-[#0e4ea4] hover:bg-[#0c408d] text-white py-3 rounded-full transition-colors duration-300 border-2 border-gray-700 font-semibold text-lg flex items-center justify-center gap-2" type="submit" href="chatbot.html">Crear</button>
+<form id="registroForm">
+  <!-- Correo -->
+  <div class="mb-6">
+    <input name="email" id="email" required class="w-full px-4 py-3 border-2 border-black rounded-md focus:outline-none focus:ring-2 focus:ring-black text-gray-900 font-bold" placeholder="Correo electrónico" type="email"/>
+  </div>
+
+  <!-- Confirmar correo -->
+  <div class="mb-6">
+    <input name="confirm_email" id="confirm_email" required class="w-full px-4 py-3 border-2 border-black rounded-md focus:outline-none focus:ring-2 focus:ring-black text-gray-900 font-bold" placeholder="Confirmar correo electrónico" type="email"/>
+  </div>
+
+  <!-- Contraseña -->
+  <div class="mb-6 relative">
+    <input name="password" id="password" required class="w-full px-4 py-3 border-2 border-black rounded-md focus:outline-none focus:ring-2 focus:ring-black text-gray-900 font-bold" placeholder="Contraseña" type="password"/>
+    <span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-black cursor-pointer">visibility</span>
+  </div>
+
+  <!-- Confirmar contraseña -->
+  <div class="mb-6 relative">
+    <input name="confirm_password" id="confirm_password" required class="w-full px-4 py-3 border-2 border-black rounded-md focus:outline-none focus:ring-2 focus:ring-black text-gray-900 font-bold" placeholder="Confirmar contraseña" type="password"/>
+    <span class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-black cursor-pointer">visibility</span>
+  </div>
+
+  <!-- Botón -->
+  <button class="w-full bg-[#0e4ea4] hover:bg-[#0c408d] text-white py-3 rounded-full transition-colors duration-300 border-2 border-gray-700 font-semibold text-lg flex items-center justify-center gap-2" type="submit">
+    Crear
+  </button>
 </form>
+
 <div class="text-left mt-6">
 <a class="font-semibold text-gray-900 hover:underline" href="login.html">Iniciar sesión</a>
 </div>
 
 </div>
 </div>
+
+
+<script>
+  // Cuando el formulario se envía...
+  document.getElementById('registroForm').addEventListener('submit', async function (event) {
+    event.preventDefault(); // Evita que el formulario recargue la página
+
+    // Capturamos los valores ingresados por el usuario
+    const email = document.getElementById('email').value.trim();
+    const confirmEmail = document.getElementById('confirm_email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const confirmPassword = document.getElementById('confirm_password').value.trim();
+
+    // Validación 1: Todos los campos deben estar llenos
+    if (!email || !confirmEmail || !password || !confirmPassword) {
+      alert('Por favor completa todos los campos.');
+      return;
+    }
+
+    // Validación 2: Verificar que los correos coincidan
+    if (email !== confirmEmail) {
+      alert('Los correos no coinciden.');
+      return;
+    }
+
+    // Validación 3: Verificar que las contraseñas coincidan
+    if (password !== confirmPassword) {
+      alert('Las contraseñas no coinciden.');
+      return;
+    }
+
+    // Si todo está correcto, enviamos los datos al backend (Flask)
+    try {
+      const response = await fetch('http://127.0.0.1:5000/registrar', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include', // Permite enviar cookies si es necesario
+        body: JSON.stringify({ email, password }) // Enviamos los datos al servidor
+      });
+
+      const data = await response.json(); // Convertimos la respuesta en JSON
+
+      if (response.ok) {
+        alert(data.mensaje); // Mostrar mensaje de éxito
+        window.location.href = 'login.html'; // Redirigir al login
+      } else {
+        alert(data.mensaje); // Mostrar error (correo ya registrado, por ejemplo)
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Error de conexión con el servidor.');
+    }
+  });
+</script>
+
 
 </body></html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot (Registrado)</title>
+  <script src="https://unpkg.com/mathlive"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Roboto', sans-serif; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-white h-screen flex flex-col">
+  <!-- Header -->
+  <header class="w-full px-1 py-2 flex justify-between items-center">
+    <div class="flex items-center">
+      <a href="index.html"><img src="https://i.postimg.cc/7Y3dYhtt/logo-chico.png" alt="logo chico" class="h-24 ml-0"></a>
+    </div>
+    <nav class="hidden md:flex items-center space-x-8 ml-auto">
+      <a class="text-gray-600 hover:text-blue-600" href="index.html">Inicio</a>
+      <a class="text-gray-600 hover:text-blue-600" href="#">Acerca de</a>
+      <a class="text-gray-600 hover:text-blue-600" href="#">Contacto</a>
+    </nav>
+    <div class="relative ml-8">
+      <button id="userMenuBtn" class="flex items-center justify-center w-10 h-10 bg-blue-500 text-white rounded-full font-bold text-lg" type="button">
+        <span class="material-icons text-3xl">person</span>
+      </button>
+      <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10 hidden">
+        <a id="openHistoryBtn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">Ver historial</a>
+        <a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">Avance</a>
+        <div class="border-t border-gray-100 my-1"></div>
+        <a id="logoutLink" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" href="#">Cerrar sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="flex flex-1">
+    <!-- Sidebar de historial (MODIFICADO: Reemplaza el overlay por una barra lateral fija) -->
+    <aside id="historySidebar" class="w-64 h-full bg-gray-50 flex flex-col p-4 border-r overflow-y-auto">
+      <h2 class="text-xl font-bold mb-4 text-blue-700">Historial de preguntas</h2>
+      <div id="panel-historial" class="space-y-4 text-sm text-gray-800">
+        <p class="text-gray-500">Cargando...</p>
+      </div>
+    </aside>
+
+    <!-- Barra lateral de herramientas (sin cambios) -->
+    <aside class="w-20 h-full bg-blue-100 flex flex-col items-center py-4 justify-between">
+      <div class="flex flex-col items-center space-y-6">
+        <button class="text-blue-600" type="button"><span class="material-icons text-3xl">edit</span></button>
+        <button class="text-blue-600" type="button"><span class="material-icons text-3xl">search</span></button>
+        <button class="text-blue-600" type="button"><span class="material-icons text-3xl">chat_bubble_outline</span></button>
+      </div>
+      <div class="flex flex-col items-center space-y-6"></div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="flex-1 flex flex-col items-center">
+      <div class="flex flex-col items-center mt-4">
+        <img alt="Waving robot chatbot" class="w-32 h-32 mb-4"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT9Nb35ifIcfRmHYYb9oghi5yLlmNw3XwswxihfCjcT9_UG-KvPGce5Bs1VuJvWZ534W1mSUVYi8aevQf8I9x0Ky0tdVnPCFYmcIgcVczmdZMQjdo625tBCJ90STcXDJIuVYkjmzBjG0XXDsOMfoBFhZIeIYIzPX_fwZg0UCltkRTr2_1wB0cX_1KyS4KdxpaPeiRRlzBprg3yLCQfEGlv12XEHLii4nsCwa3DzLfw87hEDXy3mm60QHG7S4XrXMDx_a91uXauwtbd" />
+        <p class="text-gray-600 text-lg">Hola, <span id="currentUser"></span>. ¿Con qué puedo ayudarte?</p>
+      </div>
+
+      <div id="conversacion" class="flex flex-col w-full md:w-3/4 min-h-[300px] max-h-[60vh] p-4 overflow-y-auto mt-4 bg-gray-100 rounded-lg shadow-inner"></div>
+
+      <div class="w-full px-8 mt-4">
+        <div class="relative">
+          <div id="inputRow" class="flex items-center bg-white border-2 border-blue-500 rounded-full py-2 px-4">
+            <label for="inputImagen" class="rounded-full p-2 mr-2 cursor-pointer focus:outline-none">
+              <img src="https://i.postimg.cc/8PzFwnrD/camara.png" alt="Camara" class="w-10 h-8" />
+            </label>
+            <input type="file" id="inputImagen" accept="image/*" class="hidden">
+
+            <!-- MODIFICADO: Añade fallback a input de texto si MathLive falla -->
+            <math-field
+              id="mensaje"
+              virtual-keyboard-mode="onfocus"
+              virtual-keyboard-layout="math"
+              virtual-keyboard-theme="material"
+              math-mode="false"
+              class="w-full bg-transparent focus:outline-none pl-4 text-gray-500 placeholder-gray-400"
+              placeholder="Pregunta lo que quieras o sube una foto">
+            </math-field>
+
+            <div class="flex items-center text-blue-600 ml-4 gap-2">
+              <button id="enviarBtn" type="button" class="bg-blue-600 text-white px-4 py-1 rounded-full ml-2 hover:bg-blue-700">
+                Enviar
+              </button>
+              <span class="material-icons text-2xl">mic_none</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // MODIFICADO: Verifica MathLive y usa fallback si no carga
+      if (!window.MathfieldElement) {
+        console.warn('MathLive no está disponible, usando input de texto.');
+        const entrada = document.querySelector('#mensaje');
+        entrada.outerHTML = '<input type="text" id="mensaje" class="w-full bg-transparent focus:outline-none pl-4 text-gray-500 placeholder-gray-400" placeholder="Pregunta lo que quieras o sube una foto">';
+      } else {
+        try {
+          await customElements.whenDefined('math-field');
+        } catch (_) {}
+      }
+
+      // ---- Helpers UI ----
+      const qs = s => document.querySelector(s);
+      const show = el => el.classList.remove('hidden');
+      const hide = el => el.classList.add('hidden');
+      const toggle = el => el.classList.toggle('hidden');
+
+      // ---- Referencias ----
+      const userMenuBtn = qs('#userMenuBtn');
+      const userMenu = qs('#userMenu');
+      const entrada = qs('#mensaje');
+      const conversacion = qs('#conversacion');
+      const botonEnviar = qs('#enviarBtn');
+      const inputImagen = qs('#inputImagen');
+      const openHistoryBtn = qs('#openHistoryBtn');
+      const historySidebar = qs('#historySidebar');
+      const panelHistorial = qs('#panel-historial');
+      const logoutLink = qs('#logoutLink');
+      const currentUser = qs('#currentUser');
+
+      // ---- Estado ----
+      let sessionIdActual = null;
+      let username = localStorage.getItem('username') || null;
+      let localConversations = JSON.parse(localStorage.getItem('conversations')) || {};
+
+      // MODIFICADO: Gestiona event listeners para limpieza
+      let listeners = [];
+      function setupEventListeners() {
+        listeners = [
+          ['click', userMenuBtn, (e) => { e.preventDefault(); e.stopPropagation(); toggle(userMenu); }],
+          ['click', document, (e) => {
+            const inside = userMenu.contains(e.target) || userMenuBtn.contains(e.target);
+            if (!inside && !userMenu.classList.contains('hidden')) hide(userMenu);
+          }],
+          ['click', openHistoryBtn, (e) => { e.preventDefault(); cargarHistorial(); }],
+          ['click', logoutLink, (e) => {
+            e.preventDefault();
+            cleanup();
+            fetch('http://127.0.0.1:5000/logout', { method: 'GET', credentials: 'include' })
+              .then(() => {
+                localStorage.removeItem('username');
+                username = null;
+                location.href = 'login.html';
+              })
+              .catch(err => console.error('Error al cerrar sesión:', err));
+          }],
+          ['click', botonEnviar, enviarMensaje],
+          ['keydown', document, (e) => {
+            if (document.activeElement === entrada && e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              enviarMensaje(e);
+            }
+            if (e.key === 'Escape') hide(userMenu);
+          }],
+        ];
+        listeners.forEach(([event, elem, handler]) => elem.addEventListener(event, handler));
+      }
+      function cleanup() {
+        listeners.forEach(([event, elem, handler]) => elem.removeEventListener(event, handler));
+        listeners = [];
+      }
+
+      // ---- Chat Helpers ----
+      function agregarBurbuja(txt, lado = 'user') {
+        const div = document.createElement('div');
+        div.className = (lado === 'user' ? 'bg-blue-200 text-right self-end' : 'bg-gray-200 text-left self-start') +
+                        ' p-2 rounded-lg max-w-xs my-1';
+        div.textContent = txt;
+        conversacion.appendChild(div);
+        conversacion.scrollTop = conversacion.scrollHeight;
+      }
+
+      function mostrarError(txt) {
+        const e = document.createElement('div');
+        e.className = 'text-red-500 my-1';
+        e.textContent = txt;
+        conversacion.appendChild(e);
+        conversacion.scrollTop = conversacion.scrollHeight;
+      }
+
+      // MODIFICADO: Mejora manejo de MathLive con fallback
+      function leerTexto() {
+        try {
+          if (typeof entrada.getValue === 'function') {
+            return entrada.getValue().replace(/\\text\\{([^}]*)\\}/g, '$1').replace(/[{}]/g, '').trim();
+          }
+          return entrada.value ? entrada.value.trim() : '';
+        } catch {
+          return entrada.value ? entrada.value.trim() : '';
+        }
+      }
+
+      function limpiarEntrada() {
+        try {
+          if (typeof entrada.setValue === 'function') entrada.setValue('');
+          else entrada.value = '';
+        } catch {}
+      }
+
+      // MODIFICADO: Enviar mensaje con manejo robusto y fallback local
+      async function enviarMensaje(e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        const textoUsuario = leerTexto();
+        if (!textoUsuario) return;
+        agregarBurbuja(textoUsuario, 'user');
+
+        // Guardar localmente como respaldo
+        if (!localConversations[username]) localConversations[username] = {};
+        if (!localConversations[username][sessionIdActual]) {
+          localConversations[username][sessionIdActual || Date.now().toString()] = {
+            messages: [],
+            timestamp: new Date().toLocaleString(),
+          };
+        }
+        localConversations[username][sessionIdActual || Date.now().toString()].messages.push({ role: 'user', content: textoUsuario });
+
+        try {
+          const resp = await fetch('http://127.0.0.1:5000/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+              message: textoUsuario,
+              session_id: sessionIdActual || null,
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            if (resp.status === 401) location.href = 'login.html';
+            else mostrarError(data.error || 'Error del servidor.');
+            return;
+          }
+          sessionIdActual = data.session_id || sessionIdActual || Date.now().toString();
+          agregarBurbuja(data.response || '(sin respuesta)', 'bot');
+          localConversations[username][sessionIdActual].messages.push({ role: 'bot', content: data.response || '(sin respuesta)' });
+          localStorage.setItem('conversations', JSON.stringify(localConversations));
+          cargarHistorial();
+        } catch (err) {
+          mostrarError('Error de conexión. Guardado localmente.');
+          const botResponse = `Eco: ${textoUsuario}`; // Simulación
+          agregarBurbuja(botResponse, 'bot');
+          localConversations[username][sessionIdActual || Date.now().toString()].messages.push({ role: 'bot', content: botResponse });
+          localStorage.setItem('conversations', JSON.stringify(localConversations));
+          cargarHistorial();
+        } finally {
+          limpiarEntrada();
+        }
+      }
+
+      // MODIFICADO: Cargar historial en barra lateral con fallback local
+      function cargarHistorial() {
+        panelHistorial.innerHTML = '<p class="text-gray-500">Cargando...</p>';
+        // Botón nueva conversación
+        const nuevo = document.createElement('div');
+        nuevo.className = 'cursor-pointer bg-green-50 hover:bg-green-100 border p-2 rounded text-green-700 font-semibold';
+        nuevo.textContent = '➕ Nueva conversación';
+        nuevo.addEventListener('click', () => {
+          sessionIdActual = null;
+          conversacion.innerHTML = '';
+          cargarHistorial();
+        });
+        panelHistorial.innerHTML = '';
+        panelHistorial.appendChild(nuevo);
+
+        // Intentar cargar desde backend
+        fetch('http://127.0.0.1:5000/historial', { credentials: 'include' })
+          .then(r => r.json())
+          .then(data => {
+            const hist = Array.isArray(data.historial) ? data.historial : [];
+            if (!hist.length && !localConversations[username]) {
+              panelHistorial.innerHTML += '<p class="text-gray-500 mt-2">No hay conversaciones previas.</p>';
+              return;
+            }
+            // Combinar con localStorage
+            const allConversations = { ...localConversations[username] || {}, ...Object.fromEntries(hist.map((item, idx) => [
+              item.session_id || `session-${idx + 1}`,
+              { messages: item.pares ? item.pares.map(p => [{ role: 'user', content: p.pregunta }, { role: 'bot', content: p.respuesta }]).flat() : [], timestamp: new Date().toLocaleString() },
+            ])) };
+            Object.entries(allConversations).forEach(([id, convo]) => {
+              const summary = convo.messages.length > 0 ? convo.messages[0].content.substring(0, 30) + '...' : 'Nueva conversación';
+              const div = document.createElement('div');
+              div.className = `cursor-pointer bg-blue-50 hover:bg-blue-100 border-b p-2 rounded ${id === sessionIdActual ? 'bg-blue-100' : ''}`;
+              div.innerHTML = `<p class="text-sm">${summary}</p><p class="text-xs text-gray-500">${convo.timestamp}</p>`;
+              div.addEventListener('click', () => {
+                sessionIdActual = id;
+                conversacion.innerHTML = '';
+                convo.messages.forEach(msg => agregarBurbuja(msg.content, msg.role));
+                cargarHistorial();
+              });
+              panelHistorial.appendChild(div);
+            });
+          })
+          .catch(() => {
+            // Fallback a localStorage
+            if (!localConversations[username]) {
+              panelHistorial.innerHTML += '<p class="text-gray-500 mt-2">No hay conversaciones previas.</p>';
+              return;
+            }
+            Object.entries(localConversations[username]).forEach(([id, convo]) => {
+              const summary = convo.messages.length > 0 ? convo.messages[0].content.substring(0, 30) + '...' : 'Nueva conversación';
+              const div = document.createElement('div');
+              div.className = `cursor-pointer bg-blue-50 hover:bg-blue-100 border-b p-2 rounded ${id === sessionIdActual ? 'bg-blue-100' : ''}`;
+              div.innerHTML = `<p class="text-sm">${summary}</p><p class="text-xs text-gray-500">${convo.timestamp}</p>`;
+              div.addEventListener('click', () => {
+                sessionIdActual = id;
+                conversacion.innerHTML = '';
+                convo.messages.forEach(msg => agregarBurbuja(msg.content, msg.role));
+                cargarHistorial();
+              });
+              panelHistorial.appendChild(div);
+            });
+          });
+      }
+
+      // MODIFICADO: Manejo de imágenes con envío al backend
+      inputImagen.addEventListener('change', async (ev) => {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const cont = document.createElement('div');
+          cont.className = 'bg-blue-100 text-right self-end p-2 rounded-lg max-w-xs my-1';
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.alt = 'Imagen subida';
+          img.className = 'max-w-full h-auto rounded mb-1';
+          cont.appendChild(img);
+          conversacion.appendChild(cont);
+          conversacion.scrollTop = conversacion.scrollHeight;
+
+          // Guardar localmente
+          if (!localConversations[username]) localConversations[username] = {};
+          if (!localConversations[username][sessionIdActual]) {
+            localConversations[username][sessionIdActual || Date.now().toString()] = {
+              messages: [],
+              timestamp: new Date().toLocaleString(),
+            };
+          }
+          localConversations[username][sessionIdActual || Date.now().toString()].messages.push({ role: 'user', content: '[Imagen subida]' });
+          localStorage.setItem('conversations', JSON.stringify(localConversations));
+
+          // Enviar al backend
+          try {
+            const formData = new FormData();
+            formData.append('image', file);
+            formData.append('session_id', sessionIdActual || null);
+            const resp = await fetch('http://127.0.0.1:5000/api/image', {
+              method: 'POST',
+              credentials: 'include',
+              body: formData,
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'Error al procesar la imagen');
+            agregarBurbuja(data.response || 'Imagen procesada', 'bot');
+            localConversations[username][sessionIdActual].messages.push({ role: 'bot', content: data.response || 'Imagen procesada' });
+            localStorage.setItem('conversations', JSON.stringify(localConversations));
+            cargarHistorial();
+          } catch (err) {
+            mostrarError('Error al enviar la imagen. Guardado localmente.');
+            const botResponse = 'Imagen recibida (sin procesar)';
+            agregarBurbuja(botResponse, 'bot');
+            localConversations[username][sessionIdActual].messages.push({ role: 'bot', content: botResponse });
+            localStorage.setItem('conversations', JSON.stringify(localConversations));
+            cargarHistorial();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // MODIFICADO: Verificación inicial de sesión
+      function initialize() {
+        if (username) {
+          currentUser.textContent = username;
+          setupEventListeners();
+          cargarHistorial();
+        } else {
+          fetch('http://127.0.0.1:5000/session', { credentials: 'include' })
+            .then(res => {
+              if (!res.ok) throw new Error('No autenticado');
+              return res.json();
+            })
+            .then(data => {
+              username = data.username || 'Usuario';
+              localStorage.setItem('username', username);
+              currentUser.textContent = username;
+              setupEventListeners();
+              cargarHistorial();
+            })
+            .catch(() => {
+              location.href = 'login.html';
+            });
+        }
+      }
+
+      initialize();
+    });
+  </script>
+</body>
+</html>
